@@ -1,6 +1,6 @@
 # OpenPyCharm
 
-[English](README.md)
+[English](README.md) · [下载](#已发布预览版)
 
 我们自己的原生 Python IDE，基于开源 PyCharm 和 IntelliJ Platform 构建，
 以本机 **PyCharm 2026.1.4** 为对照。工作台、编辑器和 Python 代码分析沿用同版本
@@ -25,7 +25,7 @@
 实测覆盖成员补全、类型诊断、定义跳转，以及含中文、emoji 的未保存文本补全。
 正常关闭项目后，三个自有 Node 进程均已退出；安装版产品树未变，严格签名核对通过。
 
-[CI 43608150941](https://github.com/shubolab/openpycharm/actions/runs/43608150941)
+[CI 43608150941](https://github.com/vibecodingworks/openpycharm/actions/runs/43608150941)
 已在源码 `63921a4` 上双平台通过，包括前端 JVM、完整运行时、原生产品和安装器
 检查。完整下载的 ZIP 和安装器已独立核对摘要；CI DMG 也已实际复制安装、启动，
 签名与产品树保持不变。其 171 项生产输入和五个插件 JAR 与本机桌面实测版本一致。
@@ -38,17 +38,20 @@ PyCharm 对齐仍未完成。框架模板/ORM、网络数据库、Windows 实际
 
 ## 已发布预览版
 
-[v0.1.0-dev.4](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.4)，源码 `63921a4`，
-对应[双平台 CI 43608150941](https://github.com/shubolab/openpycharm/actions/runs/43608150941)。
-
-| 系统 | 安装包 |
+| 系统 | 下载最新版（含预览版） |
 | --- | --- |
-| macOS Apple silicon | [DMG 下载](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/OpenPyCharm-0.1.0-dev.4-macos-arm64.dmg) |
-| Windows x64 | [EXE 下载](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/OpenPyCharm-0.1.0-dev.4-windows-x64-setup.exe) |
+| Windows x64 | [下载 EXE](https://vibecodingworks.github.io/.github/?latest=openpycharm/windows-x64) |
+| macOS Apple 芯片 | [下载 DMG](https://vibecodingworks.github.io/.github/?latest=openpycharm/macos-arm64) |
 
-见[安装说明](docs/installation.md)、[校验和](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/SHA256SUMS.txt)
-与[发行验收](docs/verification/2026-11-14-dev4-release.md)。Mac 应用使用临时签名且未
-公证，Windows 安装器未签名。[上一预览版 dev.3](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.3)保留下载。
+[安装说明](docs/installation.md) · [SHA256SUMS.txt](https://vibecodingworks.github.io/.github/?latest=openpycharm/checksums) · [所有版本](https://github.com/vibecodingworks/openpycharm/releases)
+
+Mac 应用使用临时签名且未公证，Windows 安装器未签名。
+
+### dev.4 验证与演示
+
+[v0.1.0-dev.4](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.4) 的源码为 `63921a4`，
+见[双平台 CI 43608150941](https://github.com/vibecodingworks/openpycharm/actions/runs/43608150941) 和[发行验收](docs/verification/2026-11-14-dev4-release.md)。
+[dev.3 发布记录](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.3)。
 
 ![OpenPyCharm 0.1.0-dev.4 实际安装版原生功能演示](docs/demo/v0.1.0-dev.4/openpycharm-native.gif)
 

@@ -1,6 +1,6 @@
 # OpenPyCharm
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Download](#published-preview)
 
 An independent native Python IDE built on the open-source PyCharm and IntelliJ
 Platform. The reference is the locally installed PyCharm **2026.1.4**. The
@@ -32,7 +32,7 @@ a type diagnostic, definition navigation and unsaved text containing Chinese
 and emoji. Closing the project removed its three owned Node processes. The
 installed app tree stayed unchanged and strict signature verification passed.
 
-[CI 43608150941](https://github.com/shubolab/openpycharm/actions/runs/43608150941)
+[CI 43608150941](https://github.com/vibecodingworks/openpycharm/actions/runs/43608150941)
 passed for source `63921a4` on both platforms, including frontend JVM/full-runtime,
 native product and installer gates. Downloaded ZIPs and installers were independently
 hashed; the exact CI DMG was installed and started, with an unchanged signed app tree.
@@ -49,18 +49,20 @@ results are not implemented. See [installation](docs/installation.md) and the
 
 ## Published preview
 
-[v0.1.0-dev.4](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.4) uses source `63921a4` and
-[CI 43608150941](https://github.com/shubolab/openpycharm/actions/runs/43608150941).
-
-| System | Installer |
+| System | Latest installer (including previews) |
 | --- | --- |
-| macOS Apple silicon | [DMG](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/OpenPyCharm-0.1.0-dev.4-macos-arm64.dmg) |
-| Windows x64 | [EXE](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/OpenPyCharm-0.1.0-dev.4-windows-x64-setup.exe) |
+| Windows x64 | [Download EXE](https://vibecodingworks.github.io/.github/?latest=openpycharm/windows-x64) |
+| macOS Apple silicon | [Download DMG](https://vibecodingworks.github.io/.github/?latest=openpycharm/macos-arm64) |
 
-See [installation](docs/installation.md), [checksums](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/SHA256SUMS.txt)
-and [verification](docs/verification/2026-11-14-dev4-release.md). The Mac app is
-ad-hoc signed and not notarized; the Windows installer is unsigned.
-[Previous preview: dev.3](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.3).
+[Installation](docs/installation.md) · [SHA256SUMS.txt](https://vibecodingworks.github.io/.github/?latest=openpycharm/checksums) · [All releases](https://github.com/vibecodingworks/openpycharm/releases)
+
+The Mac app is ad-hoc signed and not notarized. The Windows installer is unsigned.
+
+### dev.4 verification and demo
+
+[v0.1.0-dev.4](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.4) uses source `63921a4`.
+See [CI 43608150941](https://github.com/vibecodingworks/openpycharm/actions/runs/43608150941) and the [verification record](docs/verification/2026-11-14-dev4-release.md).
+[dev.3 release notes](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.3).
 
 ![OpenPyCharm 0.1.0-dev.4 installed native workflows](docs/demo/v0.1.0-dev.4/openpycharm-native.gif)
 
