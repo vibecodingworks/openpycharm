@@ -2,8 +2,8 @@
 
 ## Release status / 发行状态
 
-Current preview: [v0.1.0-dev.4](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.4), source `63921a4`,
-[successful native CI 43608150941](https://github.com/shubolab/openpycharm/actions/runs/43608150941).
+Verification for [v0.1.0-dev.4](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.4), source `63921a4`,
+[successful native CI 43608150941](https://github.com/vibecodingworks/openpycharm/actions/runs/43608150941).
 Both installer ZIPs, independent installer hashes and source manifests were checked.
 The CI DMG was copied to an owned installation folder and passed native startup,
 post-startup tree identity and strict signature checks. The local DMG of the same
@@ -12,21 +12,21 @@ its 171 production inputs and five plugin JARs match the CI app exactly.
 Windows passed native API/kernel and silent install/startup/uninstall checks;
 physical keyboard-and-mouse workflows remain unverified.
 
-当前预览版为 [v0.1.0-dev.4](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.4)，源码 `63921a4`，
-[双平台 CI 43608150941](https://github.com/shubolab/openpycharm/actions/runs/43608150941)通过。完整 ZIP、独立
+已验证的预览版 [v0.1.0-dev.4](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.4)，源码 `63921a4`，
+[双平台 CI 43608150941](https://github.com/vibecodingworks/openpycharm/actions/runs/43608150941)通过。完整 ZIP、独立
 安装包摘要和源码清单已核对；CI DMG 已复制安装并通过原生启动、产品树及严格签名
 复核。同版本本机 DMG 提供[真实桌面演示](demo/v0.1.0-dev.4/capture.json)，其 171 项
 生产输入和五个插件 JAR 与 CI 应用逐字节相同。Windows 安装/启动/卸载、原生 API
 及内核门通过，实体键鼠桌面仍待验收。详见[发行验收](verification/2026-11-14-dev4-release.md)。
 
-| System / 系统 | Download / 下载 |
+| System / 系统 | Latest download / 下载最新版 |
 | --- | --- |
-| macOS Apple silicon | [DMG](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/OpenPyCharm-0.1.0-dev.4-macos-arm64.dmg) |
-| Windows x64 | [EXE](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/OpenPyCharm-0.1.0-dev.4-windows-x64-setup.exe) |
-| SHA-256 | [SHA256SUMS.txt](https://github.com/shubolab/openpycharm/releases/download/v0.1.0-dev.4/SHA256SUMS.txt) |
+| macOS Apple silicon | [DMG](https://vibecodingworks.github.io/.github/?latest=openpycharm/macos-arm64) |
+| Windows x64 | [EXE](https://vibecodingworks.github.io/.github/?latest=openpycharm/windows-x64) |
+| SHA-256 | [SHA256SUMS.txt](https://vibecodingworks.github.io/.github/?latest=openpycharm/checksums) |
 
 The Mac app is ad-hoc signed and not notarized. The Windows installer is unsigned.
-[Previous dev.3](https://github.com/shubolab/openpycharm/releases/tag/v0.1.0-dev.3) remains available.
+[Previous dev.3](https://github.com/vibecodingworks/openpycharm/releases/tag/v0.1.0-dev.3) remains available.
 Mac 使用临时签名、未经公证，Windows 安装器未签名；上一版保留下载。
 
 ## Verify a download / 核对下载
@@ -75,6 +75,30 @@ The installed reference PyCharm and its data are not modified.
 
 卸载时移除应用即可，项目文件和上述设置会保留。不会修改作为对照的已安装 PyCharm
 及其数据。
+
+## macOS CLI
+
+Install **OpenPyCharm.app** in `/Applications` or `~/Applications`. If the DMG includes **Install openpycharm.command**, double-click it after copying the app. For earlier releases, save [install-cli.sh](../scripts/install-cli.sh) and run it with `sh` as shown below.
+
+将 **OpenPyCharm.app** 拖入 `/Applications` 或 `~/Applications`。如果安装镜像里有 **Install openpycharm.command**，双击即可安装终端命令。旧版用户可将 [install-cli.sh](../scripts/install-cli.sh) 保存到下载目录后运行以下命令。
+
+```sh
+sh "$HOME/Downloads/install-cli.sh"
+```
+
+If `~/.local/bin` is missing from `PATH`, add `export PATH="$HOME/.local/bin:$PATH"` to `~/.zshrc` and reopen Terminal.
+
+如果终端找不到命令，将 `export PATH="$HOME/.local/bin:$PATH"` 加入 `~/.zshrc` 并重开终端。
+
+```sh
+openpycharm .
+openpycharm "my project"
+openpycharm --line 12 main.py
+```
+
+For a custom location, set `OPENPYCHARM_APP` to the absolute path of the app bundle. To remove just the command, delete `~/.local/bin/openpycharm`.
+
+自定义安装位置时，把 `OPENPYCHARM_APP` 设为应用的完整路径。删除 `~/.local/bin/openpycharm` 即可移除命令。原版 `pycharm` 命令不受影响。
 
 ## Windows x64
 

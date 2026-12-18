@@ -56,6 +56,8 @@ results are not implemented. See [installation](docs/installation.md) and the
 
 [Installation](docs/installation.md) · [SHA256SUMS.txt](https://vibecodingworks.github.io/.github/?latest=openpycharm/checksums) · [All releases](https://github.com/vibecodingworks/openpycharm/releases)
 
+On macOS, [set up `openpycharm .`](docs/installation.md#macos-cli) to open the current project from Terminal.
+
 The Mac app is ad-hoc signed and not notarized. The Windows installer is unsigned.
 
 ### dev.4 verification and demo

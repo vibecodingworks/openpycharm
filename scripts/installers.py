@@ -94,11 +94,17 @@ def mac_installer(product: Path, image: Path, proof: Path, expected_tree: str) -
         stage = Path(name)
         run(["ditto", product, stage / product.name], proof / "dmg-stage-copy.log")
         (stage / "Applications").symlink_to("/Applications", target_is_directory=True)
+        cli_source = ROOT / "scripts/install-cli.sh"
+        cli_installer = stage / "Install openpycharm.command"
+        shutil.copyfile(cli_source, cli_installer)
+        cli_installer.chmod(0o755)
         (stage / "Install.txt").write_text(
             "Drag OpenPyCharm.app to Applications and open it.\n"
+            "Optional: double-click Install openpycharm.command to add ~/.local/bin/openpycharm.\n"
+            "From your project directory, run openpycharm . to open the project.\n"
             "Choose an installed Python interpreter or create a virtual environment.\n"
             "This preview is ad-hoc signed and is not notarized.\n"
-            "Source and notices: https://github.com/shubolab/openpycharm\n", encoding="utf-8")
+            "Source and notices: https://github.com/vibecodingworks/openpycharm\n", encoding="utf-8")
         run(["hdiutil", "create", "-volname", "OpenPyCharm", "-srcfolder", stage,
              "-format", "UDZO", "-imagekey", "zlib-level=9", image], proof / "dmg-create.log")
         detach_created_image(image, proof)
@@ -114,6 +120,11 @@ def mac_installer(product: Path, image: Path, proof: Path, expected_tree: str) -
                 raise ValueError("Mounted DMG lacks the drag-to-Applications target")
             if tree_digest(mounted) != expected_tree:
                 raise ValueError("Mounted product differs from the assembled product")
+            cli = mount / cli_installer.name
+            if cli.is_symlink() or not os.access(cli, os.X_OK) or cli.read_bytes() != cli_source.read_bytes():
+                raise ValueError("Missing or modified openpycharm CLI installer on the mounted image")
+            if not os.access(mounted / "Contents/bin/openpycharm", os.X_OK):
+                raise ValueError("The bundled openpycharm launcher is not executable")
             run(["codesign", "--verify", "--deep", "--strict", mounted], proof / "mounted-signature.log")
             with tempfile.TemporaryDirectory(prefix="installed-macos-", dir=ROOT / "build") as installed_name:
                 installed = Path(installed_name) / product.name

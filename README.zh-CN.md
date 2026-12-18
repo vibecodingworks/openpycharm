@@ -45,6 +45,8 @@ PyCharm 对齐仍未完成。框架模板/ORM、网络数据库、Windows 实际
 
 [安装说明](docs/installation.md) · [SHA256SUMS.txt](https://vibecodingworks.github.io/.github/?latest=openpycharm/checksums) · [所有版本](https://github.com/vibecodingworks/openpycharm/releases)
 
+macOS 终端里用 [`openpycharm .`](docs/installation.md#macos-cli) 打开当前项目。
+
 Mac 应用使用临时签名且未公证，Windows 安装器未签名。
 
 ### dev.4 验证与演示
